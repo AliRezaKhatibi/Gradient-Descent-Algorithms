@@ -11,4 +11,6 @@ nav:
   - Performance: performance.md
   - Advanced methods: advanced.md
   - Research: research.md
+  - Experimental protocol: experimental-protocol.md
+  - Reproducibility checklist: reproducibility-checklist.md
   - Technical paper: technical-paper.md

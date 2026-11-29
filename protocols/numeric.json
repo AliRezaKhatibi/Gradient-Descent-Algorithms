@@ -1,0 +1,22 @@
+{
+  "cases": [
+    {"name": "sphere_32", "function": "sphere", "dimension": 32, "target": 0.01},
+    {"name": "ellipsoid_32", "function": "ellipsoid", "dimension": 32, "target": 0.5},
+    {"name": "rosenbrock_2", "function": "rosenbrock", "dimension": 2, "target": 0.01},
+    {"name": "rastrigin_2", "function": "rastrigin", "dimension": 2, "target": 0.5},
+    {"name": "himmelblau_2", "function": "himmelblau", "dimension": 2, "target": 0.05}
+  ],
+  "candidates": [
+    {"label": "gd", "trial": "a", "optimizer": "gd", "lr": 0.0001},
+    {"label": "gd", "trial": "b", "optimizer": "gd", "lr": 0.001},
+    {"label": "adam", "trial": "a", "optimizer": "adam", "lr": 0.001},
+    {"label": "adam", "trial": "b", "optimizer": "adam", "lr": 0.01},
+    {"label": "adabelief", "trial": "a", "optimizer": "adabelief", "lr": 0.001},
+    {"label": "adabelief", "trial": "b", "optimizer": "adabelief", "lr": 0.01}
+  ],
+  "tuning_seeds": [11, 22, 33],
+  "evaluation_seeds": [101, 102, 103, 104, 105, 106, 107, 108, 109, 110],
+  "steps": 500,
+  "eval_every": 10,
+  "backend": "numpy"
+}

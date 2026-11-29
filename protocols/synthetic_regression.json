@@ -1,0 +1,423 @@
+{
+  "name": "synthetic_regression",
+  "workload": "synthetic_regression",
+  "split_seed": 42,
+  "tuning_seeds": [
+    11,
+    22,
+    33
+  ],
+  "evaluation_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110
+  ],
+  "candidates": [
+    {
+      "label": "sgd",
+      "trial": "lr0-wd0",
+      "optimizer": "sgd",
+      "lr": 0.01,
+      "kwargs": {
+        "weight_decay": 0.0,
+        "momentum": 0.9
+      }
+    },
+    {
+      "label": "sgd",
+      "trial": "lr0-wd1",
+      "optimizer": "sgd",
+      "lr": 0.01,
+      "kwargs": {
+        "weight_decay": 0.01,
+        "momentum": 0.9
+      }
+    },
+    {
+      "label": "sgd",
+      "trial": "lr1-wd0",
+      "optimizer": "sgd",
+      "lr": 0.05,
+      "kwargs": {
+        "weight_decay": 0.0,
+        "momentum": 0.9
+      }
+    },
+    {
+      "label": "sgd",
+      "trial": "lr1-wd1",
+      "optimizer": "sgd",
+      "lr": 0.05,
+      "kwargs": {
+        "weight_decay": 0.01,
+        "momentum": 0.9
+      }
+    },
+    {
+      "label": "sgd",
+      "trial": "lr2-wd0",
+      "optimizer": "sgd",
+      "lr": 0.1,
+      "kwargs": {
+        "weight_decay": 0.0,
+        "momentum": 0.9
+      }
+    },
+    {
+      "label": "sgd",
+      "trial": "lr2-wd1",
+      "optimizer": "sgd",
+      "lr": 0.1,
+      "kwargs": {
+        "weight_decay": 0.01,
+        "momentum": 0.9
+      }
+    },
+    {
+      "label": "adam",
+      "trial": "lr0-wd0",
+      "optimizer": "adam",
+      "lr": 0.0003,
+      "kwargs": {
+        "weight_decay": 0.0
+      }
+    },
+    {
+      "label": "adam",
+      "trial": "lr0-wd1",
+      "optimizer": "adam",
+      "lr": 0.0003,
+      "kwargs": {
+        "weight_decay": 0.01
+      }
+    },
+    {
+      "label": "adam",
+      "trial": "lr1-wd0",
+      "optimizer": "adam",
+      "lr": 0.001,
+      "kwargs": {
+        "weight_decay": 0.0
+      }
+    },
+    {
+      "label": "adam",
+      "trial": "lr1-wd1",
+      "optimizer": "adam",
+      "lr": 0.001,
+      "kwargs": {
+        "weight_decay": 0.01
+      }
+    },
+    {
+      "label": "adam",
+      "trial": "lr2-wd0",
+      "optimizer": "adam",
+      "lr": 0.003,
+      "kwargs": {
+        "weight_decay": 0.0
+      }
+    },
+    {
+      "label": "adam",
+      "trial": "lr2-wd1",
+      "optimizer": "adam",
+      "lr": 0.003,
+      "kwargs": {
+        "weight_decay": 0.01
+      }
+    },
+    {
+      "label": "adamw",
+      "trial": "lr0-wd0",
+      "optimizer": "adamw",
+      "lr": 0.0003,
+      "kwargs": {
+        "weight_decay": 0.0
+      }
+    },
+    {
+      "label": "adamw",
+      "trial": "lr0-wd1",
+      "optimizer": "adamw",
+      "lr": 0.0003,
+      "kwargs": {
+        "weight_decay": 0.01
+      }
+    },
+    {
+      "label": "adamw",
+      "trial": "lr1-wd0",
+      "optimizer": "adamw",
+      "lr": 0.001,
+      "kwargs": {
+        "weight_decay": 0.0
+      }
+    },
+    {
+      "label": "adamw",
+      "trial": "lr1-wd1",
+      "optimizer": "adamw",
+      "lr": 0.001,
+      "kwargs": {
+        "weight_decay": 0.01
+      }
+    },
+    {
+      "label": "adamw",
+      "trial": "lr2-wd0",
+      "optimizer": "adamw",
+      "lr": 0.003,
+      "kwargs": {
+        "weight_decay": 0.0
+      }
+    },
+    {
+      "label": "adamw",
+      "trial": "lr2-wd1",
+      "optimizer": "adamw",
+      "lr": 0.003,
+      "kwargs": {
+        "weight_decay": 0.01
+      }
+    },
+    {
+      "label": "radam",
+      "trial": "lr0-wd0",
+      "optimizer": "radam",
+      "lr": 0.0003,
+      "kwargs": {
+        "weight_decay": 0.0
+      }
+    },
+    {
+      "label": "radam",
+      "trial": "lr0-wd1",
+      "optimizer": "radam",
+      "lr": 0.0003,
+      "kwargs": {
+        "weight_decay": 0.01
+      }
+    },
+    {
+      "label": "radam",
+      "trial": "lr1-wd0",
+      "optimizer": "radam",
+      "lr": 0.001,
+      "kwargs": {
+        "weight_decay": 0.0
+      }
+    },
+    {
+      "label": "radam",
+      "trial": "lr1-wd1",
+      "optimizer": "radam",
+      "lr": 0.001,
+      "kwargs": {
+        "weight_decay": 0.01
+      }
+    },
+    {
+      "label": "radam",
+      "trial": "lr2-wd0",
+      "optimizer": "radam",
+      "lr": 0.003,
+      "kwargs": {
+        "weight_decay": 0.0
+      }
+    },
+    {
+      "label": "radam",
+      "trial": "lr2-wd1",
+      "optimizer": "radam",
+      "lr": 0.003,
+      "kwargs": {
+        "weight_decay": 0.01
+      }
+    },
+    {
+      "label": "lion",
+      "trial": "lr0-wd0",
+      "optimizer": "lion",
+      "lr": 3e-05,
+      "kwargs": {
+        "weight_decay": 0.0
+      }
+    },
+    {
+      "label": "lion",
+      "trial": "lr0-wd1",
+      "optimizer": "lion",
+      "lr": 3e-05,
+      "kwargs": {
+        "weight_decay": 0.01
+      }
+    },
+    {
+      "label": "lion",
+      "trial": "lr1-wd0",
+      "optimizer": "lion",
+      "lr": 0.0001,
+      "kwargs": {
+        "weight_decay": 0.0
+      }
+    },
+    {
+      "label": "lion",
+      "trial": "lr1-wd1",
+      "optimizer": "lion",
+      "lr": 0.0001,
+      "kwargs": {
+        "weight_decay": 0.01
+      }
+    },
+    {
+      "label": "lion",
+      "trial": "lr2-wd0",
+      "optimizer": "lion",
+      "lr": 0.0003,
+      "kwargs": {
+        "weight_decay": 0.0
+      }
+    },
+    {
+      "label": "lion",
+      "trial": "lr2-wd1",
+      "optimizer": "lion",
+      "lr": 0.0003,
+      "kwargs": {
+        "weight_decay": 0.01
+      }
+    },
+    {
+      "label": "adabelief",
+      "trial": "lr0-wd0",
+      "optimizer": "adabelief",
+      "lr": 0.0003,
+      "kwargs": {
+        "weight_decay": 0.0
+      }
+    },
+    {
+      "label": "adabelief",
+      "trial": "lr0-wd1",
+      "optimizer": "adabelief",
+      "lr": 0.0003,
+      "kwargs": {
+        "weight_decay": 0.01
+      }
+    },
+    {
+      "label": "adabelief",
+      "trial": "lr1-wd0",
+      "optimizer": "adabelief",
+      "lr": 0.001,
+      "kwargs": {
+        "weight_decay": 0.0
+      }
+    },
+    {
+      "label": "adabelief",
+      "trial": "lr1-wd1",
+      "optimizer": "adabelief",
+      "lr": 0.001,
+      "kwargs": {
+        "weight_decay": 0.01
+      }
+    },
+    {
+      "label": "adabelief",
+      "trial": "lr2-wd0",
+      "optimizer": "adabelief",
+      "lr": 0.003,
+      "kwargs": {
+        "weight_decay": 0.0
+      }
+    },
+    {
+      "label": "adabelief",
+      "trial": "lr2-wd1",
+      "optimizer": "adabelief",
+      "lr": 0.003,
+      "kwargs": {
+        "weight_decay": 0.01
+      }
+    },
+    {
+      "label": "yogi",
+      "trial": "lr0-wd0",
+      "optimizer": "yogi",
+      "lr": 0.0003,
+      "kwargs": {
+        "weight_decay": 0.0
+      }
+    },
+    {
+      "label": "yogi",
+      "trial": "lr0-wd1",
+      "optimizer": "yogi",
+      "lr": 0.0003,
+      "kwargs": {
+        "weight_decay": 0.01
+      }
+    },
+    {
+      "label": "yogi",
+      "trial": "lr1-wd0",
+      "optimizer": "yogi",
+      "lr": 0.001,
+      "kwargs": {
+        "weight_decay": 0.0
+      }
+    },
+    {
+      "label": "yogi",
+      "trial": "lr1-wd1",
+      "optimizer": "yogi",
+      "lr": 0.001,
+      "kwargs": {
+        "weight_decay": 0.01
+      }
+    },
+    {
+      "label": "yogi",
+      "trial": "lr2-wd0",
+      "optimizer": "yogi",
+      "lr": 0.003,
+      "kwargs": {
+        "weight_decay": 0.0
+      }
+    },
+    {
+      "label": "yogi",
+      "trial": "lr2-wd1",
+      "optimizer": "yogi",
+      "lr": 0.003,
+      "kwargs": {
+        "weight_decay": 0.01
+      }
+    }
+  ],
+  "batch_size": 32,
+  "max_steps": 400,
+  "eval_every": 20,
+  "target_metric": "loss",
+  "target": 0.05,
+  "device": "cpu",
+  "precision": "fp32",
+  "deterministic": true,
+  "scheduler": "cosine",
+  "budget": "updates",
+  "max_seconds": null,
+  "max_examples": null,
+  "profile_optimizer": false,
+  "clip_norm": null,
+  "threads": 2
+}

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.0.2
+
+- Frozen experiment specifications, equal candidate budgets and paired run seeds.
+- Group/content-based split audit, training-only normalization, immutable
+  validation selection and held-out final run receipts.
+- Explicit update/example/time budgets, time-to-target, memory and provenance.
+- Paired bootstrap intervals, permutation tests, Holm adjustment and profiles.
+- Reference workload/optimizer registries, numerical campaigns, diagnostics,
+  reproducibility checklist and independent research CI smoke artifact.
+- No package-index publication.
+
 ## 1.0.0.1
 
 - Runtime AVX2, AVX-512F and NEON GD kernels, compact GD, bounded Rayon threads,

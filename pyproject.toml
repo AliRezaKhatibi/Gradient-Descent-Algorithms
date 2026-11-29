@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gradient-optimization-lab"
-version = "1.0.0.1"
+version = "1.0.0.2"
 description = "Reproducible numerical optimization laboratory with an optional Rust core"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -19,9 +19,12 @@ torch = ["torch>=2", "scikit-learn>=1.3"]
 mnist = ["torch>=2", "torchvision>=0.15"]
 dev = ["pytest>=8", "pytest-cov>=5", "nbformat>=5", "nbclient>=0.9", "scipy>=1.12", "matplotlib>=3.7", "cma>=4", "psutil>=5"]
 docs = ["mkdocs>=1.6"]
+research = ["torch>=2.4", "scikit-learn>=1.3", "scipy>=1.12", "matplotlib>=3.7", "psutil>=5"]
+vision = ["torch>=2.4", "torchvision>=0.19", "scikit-learn>=1.3", "scipy>=1.12", "matplotlib>=3.7", "psutil>=5"]
 
 [project.scripts]
 optimization-lab = "optimization_lab.cli:main"
+optimization-experiment = "optimization_lab.experiment.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

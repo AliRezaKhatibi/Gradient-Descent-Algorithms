@@ -26,7 +26,7 @@ jobs:
       - run: python -m pip install -e ".[dev]" maturin
       - run: python -m pip install ./native
       - run: python -c "from optimization_lab import native_available; assert native_available()"
-      - run: python -m pytest --cov=optimization_lab --cov-fail-under=90
+      - run: python -m pytest --cov=optimization_lab --cov-config=scripts/core_coverage.ini --cov-fail-under=90
       - run: python -m benchmarks.benchmark --quick --output results/local
       - run: python -m visualizations.plot_paths
       - run: python -m pip wheel --no-deps --wheel-dir wheelhouse .
@@ -45,6 +45,29 @@ jobs:
       - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: python -m pip install -e ".[dev,torch]"
       - run: python -m pytest tests/test_torch.py
+  research:
+    runs-on: ubuntu-latest
+    env:
+      MPLBACKEND: Agg
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -e ".[dev,research]"
+      - run: python -m pytest tests/test_experiment_protocol.py tests/test_experiment_training.py --cov=src/optimization_lab/experiment --cov-fail-under=90
+      - run: optimization-experiment run protocols/cpu_smoke.json --output results/local/research-smoke --phase tuning
+      - run: optimization-experiment audit results/local/research-smoke --tuning-only
+      - run: optimization-experiment run protocols/cpu_smoke.json --output results/local/research-smoke --phase final
+      - run: optimization-experiment audit results/local/research-smoke
+      - run: optimization-experiment report results/local/research-smoke --output results/local/research-report
+      - run: optimization-experiment numeric protocols/numeric.json --output results/local/numeric
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audited-research-smoke
+          path: results/local/
   notebooks:
     runs-on: ubuntu-latest
     steps:
@@ -71,10 +94,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -t optimization-lab:1.0.0.1 .
-      - run: docker run --rm optimization-lab:1.0.0.1 --function sphere --method adam --backend rust
-      - run: docker save optimization-lab:1.0.0.1 | gzip > optimization-lab-1.0.0.1.tar.gz
+      - run: docker build -t optimization-lab:1.0.0.2 .
+      - run: docker run --rm optimization-lab:1.0.0.2 --function sphere --method adam --backend rust
+      - run: docker save optimization-lab:1.0.0.2 | gzip > optimization-lab-1.0.0.2.tar.gz
       - uses: actions/upload-artifact@v4
         with:
           name: docker-image
-          path: optimization-lab-1.0.0.1.tar.gz
+          path: optimization-lab-1.0.0.2.tar.gz
