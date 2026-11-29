@@ -1,0 +1,18 @@
+[package]
+name = "optimization-native"
+version = "1.0.0"
+edition = "2021"
+
+[lib]
+name = "optimization_native"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = "0.23"
+numpy = "0.23"
+rayon = "1.10"
+num-traits = "0.2"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
