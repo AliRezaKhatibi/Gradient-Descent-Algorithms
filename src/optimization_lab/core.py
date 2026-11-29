@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from typing import Callable
 import math
 import numpy as np
+from .advanced import VECTOR_METHODS, vector_step
 
 try:
     import optimization_native as _native
@@ -14,6 +15,7 @@ METHODS = {"gd": 0, "sgd": 0, "mini_batch": 0, "momentum": 1, "nesterov": 2,
            "adagrad": 3, "rmsprop": 4, "adadelta": 5, "adam": 7, "adamw": 8,
            "adamax": 9, "nadam": 10, "radam": 11, "lion": 12,
            "signsgd": 13, "amsgrad": 14}
+METHODS.update({name: 100 for name in sorted(VECTOR_METHODS)})
 
 
 def native_available():
@@ -27,8 +29,8 @@ class Optimizer:
     native for adaptive methods when installed and large vectors for GD.
     """
     def __init__(self, x, method="adam", *, lr=0.01, beta1=0.9, beta2=0.999,
-                 eps=1e-8, weight_decay=0., backend="auto", dtype=None):
-        if method not in METHODS or backend not in {"auto", "numpy", "rust"}:
+                 eps=1e-8, weight_decay=0., backend="auto", dtype=None, compact=False, isa="auto"):
+        if method not in METHODS or backend not in {"auto", "numpy", "rust", "benchmark"}:
             raise ValueError("unknown optimizer or backend")
         if not (math.isfinite(lr) and lr > 0 and 0 <= beta1 < 1 and 0 <= beta2 < 1
                 and math.isfinite(eps) and eps > 0
@@ -42,11 +44,20 @@ class Optimizer:
             raise ValueError("x must be a nonempty finite vector")
         if backend == "rust" and not native_available():
             raise RuntimeError("Rust extension unavailable; install ./native")
+        if method in VECTOR_METHODS and backend == "rust":
+            raise ValueError("advanced vector methods currently use NumPy")
+        if compact and method not in {"gd","sgd","mini_batch"}:
+            raise ValueError("compact mode is for stateless gradient descent")
+        if backend=="benchmark":
+            from .advisor import benchmark_backend
+            backend=benchmark_backend(method,a.size,a.dtype.name)["backend"]
         prefer_native = method not in {"gd", "sgd", "mini_batch"} or a.size >= 65536
         self.backend = ("rust" if native_available() and prefer_native else "numpy") if backend == "auto" else backend
+        if method in VECTOR_METHODS: self.backend="numpy"
+        self.compact,self.isa=bool(compact),isa
         self.method, self.lr = method, lr
         self.b1, self.b2, self.eps, self.wd = beta1, beta2, eps, weight_decay
-        self.m, self.v, self.u = (np.zeros_like(self.x) for _ in range(3))
+        self.m, self.v, self.u = (np.zeros(0,dtype=self.x.dtype) if compact else np.zeros_like(self.x) for _ in range(3))
         self.t = 0
 
     def gradient_point(self, lr=None):
@@ -71,6 +82,16 @@ class Optimizer:
         rho = rho_inf - 2*self.t*b2**self.t/c2
         rect = math.sqrt((rho-4)*(rho-2)*rho_inf/((rho_inf-4)*(rho_inf-2)*rho)) if rho > 4 and rho_inf > 4 else 0.
         k = METHODS[self.method]
+        if self.method in VECTOR_METHODS:
+            vector_step(self,g,lr)
+            return self.x
+        if k==0 and self.backend=="rust" and hasattr(_native,"gd_f32"):
+            fn=_native.gd_f32 if self.x.dtype==np.float32 else _native.gd_f64
+            fn(self.x,g,lr,wd,self.isa)
+            return self.x
+        if k==0 and self.compact:
+            self.x-=lr*(g+wd*self.x) if wd else lr*g
+            return self.x
         if self.backend == "rust":
             fn = _native.step_f32 if self.x.dtype == np.float32 else _native.step_f64
             fn(self.x, g, self.m, self.v, self.u, k, lr, b1, b2, eps, wd, c1, c2, rect)

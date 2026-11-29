@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.0.1
+
+- Runtime AVX2, AVX-512F and NEON GD kernels, compact GD, bounded Rayon threads,
+  empirically measured backend selection and optimizer advisor.
+- Advanced vector/matrix methods, constrained numerical and global search, sparse LSMR.
+- Pickle-free atomic vector/matrix checkpoints and device-native Torch optimization.
+- 85 benchmark instances, 25 applications, 31 notebooks and 500+ regression checks.
+- Repeated-seed statistics, sensitivity maps, Pareto candidates and research exports.
+- Interactive custom expressions, Hessians, animated paths and resource plots.
+- MkDocs technical documentation, Docker and cross-platform wheel CI artifacts.
+- No PyPI publication.
+
 ## 1.0.0
 
 - Rust fused parameter updates with NumPy reference.

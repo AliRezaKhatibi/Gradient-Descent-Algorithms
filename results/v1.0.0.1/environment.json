@@ -1,0 +1,20 @@
+{
+  "info": {
+    "cpu": "x86_64",
+    "platform": "Linux",
+    "logical_cores": 9,
+    "native": true,
+    "simd": [
+      "scalar",
+      "avx2",
+      "avx512"
+    ],
+    "native_threads": 4,
+    "ram_bytes": 10451427328,
+    "cuda": false,
+    "gpu": null
+  },
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "objective_steps": 100
+}

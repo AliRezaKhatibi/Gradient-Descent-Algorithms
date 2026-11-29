@@ -13,3 +13,5 @@ results/local/
 data/
 *.so
 *.pyd
+site/
+wheelhouse/

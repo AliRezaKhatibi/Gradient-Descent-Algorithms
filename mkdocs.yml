@@ -1,0 +1,14 @@
+site_name: Gradient Descent & Optimization Lab
+site_description: Mathematical optimization, native computing and reproducible experiments
+repo_url: https://github.com/AliRezaKhatibi/Gradient-Descent-Algorithms
+theme:
+  name: mkdocs
+  color_mode: auto
+nav:
+  - Home: index.md
+  - API: api.md
+  - Mathematics: mathematics.md
+  - Performance: performance.md
+  - Advanced methods: advanced.md
+  - Research: research.md
+  - Technical paper: technical-paper.md

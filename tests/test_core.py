@@ -2,6 +2,7 @@ import numpy as np
 import pytest
 from optimization_lab import Optimizer, minimize, minimize_batches, native_available, schedule
 from optimization_lab.core import METHODS
+from optimization_lab.advanced import VECTOR_METHODS
 from optimization_lab.functions import FUNCTIONS
 from optimization_lab.second_order import newton, quasi_newton
 
@@ -21,7 +22,7 @@ def test_decreases(method,dtype,wd):
 
 
 @pytest.mark.skipif(not native_available(), reason="native wheel not installed")
-@pytest.mark.parametrize("method", METHODS)
+@pytest.mark.parametrize("method", [m for m in METHODS if m not in VECTOR_METHODS])
 @pytest.mark.parametrize("dtype", [np.float32,np.float64])
 @pytest.mark.parametrize("wd", [0.,.01])
 def test_native_parity(method,dtype,wd):
