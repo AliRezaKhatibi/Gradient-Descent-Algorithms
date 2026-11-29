@@ -5,13 +5,50 @@
 [![CI](https://github.com/AliRezaKhatibi/Gradient-Descent-Algorithms/actions/workflows/ci.yml/badge.svg)](https://github.com/AliRezaKhatibi/Gradient-Descent-Algorithms/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB)
 ![Rust](https://img.shields.io/badge/Native-Rust-DEA584)
-![Version](https://img.shields.io/badge/version-1.0.0-16735b)
+![Version](https://img.shields.io/badge/version-1.0.0.1-16735b)
 [![License](https://img.shields.io/badge/license-MIT-gold)](LICENSE)
 
 An educational and research-oriented numerical optimization laboratory:
 readable NumPy implementations, an optional high-performance Rust extension,
 device-native PyTorch optimizers, reproducible benchmarks and interactive
 visualizations. Developed by Alireza Khatibi / XVARNA.
+
+## What's new in 1.0.0.1
+
+| Area | New capabilities |
+|---|---|
+| Native core | AVX2, AVX-512F, ARM NEON and scalar runtime dispatch for GD; bounded Rayon pool; compact stateless GD |
+| Solvers | 24 vector method choices, 4 matrix methods, 11 SciPy solvers, damped Newton, 2 constrained gradient variants, 3 global methods and sparse LSMR |
+| Research | Repeated seeds, grid search, mean/SD, Pareto filtering, PDF/JSON/CSV output |
+| Benchmarks | 85 cases across 22 analytical function families; 84 bounded-below cases measured |
+| Education | 31 notebooks, 25 runnable applications, local/Colab/Kaggle setup |
+| Tooling | Atomic vector/matrix checkpoints, measured backend selector, hardware/curvature advisor |
+| Distribution | Native and Python wheels as CI artifacts, Docker image, MkDocs documentation |
+
+PyPI publication is intentionally deferred.
+
+```python
+import numpy as np
+from optimization_lab import Optimizer
+from optimization_lab.advisor import advise
+from optimization_lab.checkpoint import save_checkpoint, load_checkpoint
+
+opt = Optimizer(np.ones(262144), "gd", backend="benchmark", compact=True)
+opt.step(2 * opt.x)
+save_checkpoint(opt, "state.npz")
+opt = load_checkpoint("state.npz")
+print(advise(lambda x: 2*x, [1.,2.], lambda x: 2*np.eye(2)))
+```
+
+On the reference CPU, compact GD uses one owned parameter array instead of four,
+reducing owned state storage by 75%. AVX-512 float32 GD at 262,144 parameters
+took 0.0529 ms versus 0.1014 ms for compact NumPy (1.92×); on a small float64
+vector AVX2 was faster than AVX-512. Hardware-specific timing is in
+[SIMD results](results/v1.0.0.1/simd.csv) and
+[extended objectives](results/v1.0.0.1/objectives.csv).
+
+See [advanced methods](docs/advanced.md), [research](docs/research.md),
+and [technical report](docs/technical-paper.md).
 
 **[Quick start](#quick-start) · [Algorithms](#algorithms) · [Notebooks](#learning-path) ·
 [Applications](#applications) · [Performance](#performance) · [Playground](#interactive-playground)**
@@ -58,6 +95,11 @@ print(result.x, result.losses[-1], result.backend)
 | Momentum | Momentum, Nesterov | NumPy / Rust |
 | Adaptive | AdaGrad, RMSProp, AdaDelta | NumPy / Rust |
 | Modern | Adam, AdamW, Adamax, Nadam, RAdam, Lion, signSGD, AMSGrad | NumPy / Rust |
+| Advanced adaptive | AdaBelief, Rprop, Yogi, LAMB, LARS, RAdamW, AdaMod, normalized GD | NumPy |
+| Matrix optimizers | Adafactor, clipped diagonal Sophia, Muon, Shampoo | NumPy |
+| Numerical | CG, trust-region, trust-exact, Newton-CG, Nelder-Mead, Powell, SLSQP, COBYLA, TNC | SciPy |
+| Global | PSO, differential evolution, CMA-ES | NumPy / SciPy / cma |
+| Sparse | LSMR | SciPy sparse |
 | Second order | Newton, BFGS, L-BFGS-B | NumPy / SciPy |
 | Constrained | Projected GD, proximal gradient | NumPy / Rust + Python map |
 | Schedules | Constant, step, exponential, cosine, warmup | Python |
@@ -88,6 +130,21 @@ Framework defaults may differ. The Torch adapter uses device-native tensors.
 | Inverse problems | [13](notebooks/13_inverse_problems.ipynb) |
 | Scientific applications | [14](notebooks/14_scientific_apps.ipynb) |
 | Rust benchmark | [15](notebooks/15_native_benchmark.ipynb) |
+| Advanced adaptive | [16](notebooks/16_adaptive_advanced.ipynb) |
+| Layerwise methods | [17](notebooks/17_layerwise.ipynb) |
+| Adafactor | [18](notebooks/18_adafactor.ipynb) |
+| Sophia | [19](notebooks/19_sophia.ipynb) |
+| Muon / Shampoo | [20](notebooks/20_matrix_methods.ipynb) |
+| Line search | [21](notebooks/21_line_search.ipynb) |
+| Trust region | [22](notebooks/22_trust_region.ipynb) |
+| Global search | [23](notebooks/23_global.ipynb) |
+| Pareto fronts | [24](notebooks/24_pareto.ipynb) |
+| Sparse | [25](notebooks/25_sparse.ipynb) |
+| Checkpoint | [26](notebooks/26_checkpoint.ipynb) |
+| Advisor | [27](notebooks/27_advisor.ipynb) |
+| Research reports | [28](notebooks/28_research.ipynb) |
+| Scientific applications | [29](notebooks/29_industry.ipynb) |
+| GPU / Transformer | [30](notebooks/30_gpu_transformer.ipynb) |
 
 Open locally after installing `.[notebooks]`, or start with
 [lesson 01 in Colab](https://colab.research.google.com/github/AliRezaKhatibi/Gradient-Descent-Algorithms/blob/main/notebooks/01_gradient_descent.ipynb).
@@ -131,6 +188,32 @@ python -m applications.cnn_compare --dataset mnist --epochs 3
 
 MNIST downloads only when explicitly selected.
 
+Additional scientific workloads:
+
+| Task | Command suffix |
+|---|---|
+| 2D synthetic image super-resolution | super_resolution |
+| Maximum likelihood | maximum_likelihood |
+| Sparse feature selection | feature_selection |
+| Energy dispatch | energy_dispatch |
+| Nonlinear equations | nonlinear_system |
+| Engineering calibration | engineering_calibration |
+| Synthetic portfolio variance | portfolio |
+| Sparse tomography | sparse_tomography |
+| Poisson regression | poisson_regression |
+| Ridge regression | ridge |
+| Robust regression | robust_regression |
+| Image deblurring (row) | image_deblur |
+| Resource allocation | inventory |
+| Multiobjective design | multiobjective_design |
+| Toy Transformer | transformer_toy |
+
+```bash
+python -m applications.scientific energy_dispatch
+python -m applications.scientific transformer_toy
+python -m benchmarks.extended --output results/local
+```
+
 ## Performance
 
 Rust/PyO3 specializes each loop, uses contiguous float32/64 buffers, fuses
@@ -172,6 +255,23 @@ streamlit run playground/app.py
 
 Choose objectives, optimizers, starting coordinates, learning rates and budgets.
 Inspect 2D paths, 3D surfaces, objective and gradient norm charts; divergence is reported.
+The advanced playground also accepts restricted custom expressions, shows a
+numerical Hessian, hardware and resource snapshots, animated convergence,
+learning-rate sweeps and downloadable reports.
+
+## Documentation and deployment
+
+```bash
+python -m pip install -e ".[docs]"
+mkdocs serve
+docker build -t optimization-lab:1.0.0.1 .
+docker run --rm optimization-lab:1.0.0.1
+```
+
+CI creates cross-platform wheel artifacts, a static MkDocs site and a Docker
+image archive. See the [Actions runs](https://github.com/AliRezaKhatibi/Gradient-Descent-Algorithms/actions).
+CUDA execution is provided through the optional Torch adapter and requires
+compatible hardware and installation; the reference run is CPU-only.
 
 ## Repository layout
 

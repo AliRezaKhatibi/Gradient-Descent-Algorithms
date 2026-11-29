@@ -2,15 +2,18 @@
 
 The Rust extension operates on contiguous NumPy buffers. It dispatches once per
 step to a specialized loop compiled with release optimization and thin LTO,
-enabling compiler auto-vectorization where applicable (no explicit SIMD
-instruction-set guarantee). A Rayon parallel loop is used for stateful methods
-on vectors of at least 262,144 elements. Set RAYON_NUM_THREADS before startup to
-control oversubscription. GD uses a low-overhead serial loop. Python validates
+enabling compiler auto-vectorization of stateful methods. GD also uses explicit
+runtime-dispatched AVX2, AVX-512F and ARM NEON kernels, with scalar fallback
+and tails; explicit ISA selection is available for timing. A bounded Rayon
+parallel loop is used for stateful methods on vectors of at least 262,144
+elements. Set RAYON_NUM_THREADS before startup to control oversubscription.
+GD compact mode avoids allocation of three unused state vectors. Python validates
 gradient shape and finiteness and copies noncontiguous or aliased gradients when
 necessary. The native kernel holds the GIL; no Python callback runs inside it.
 
-Auto selection is a heuristic, not a machine-specific autotuner. Force either
-backend to benchmark your machine. Objective evaluation, backpropagation and
+Auto selection is a heuristic; backend="benchmark" measures equal work on the
+current machine and caches validated timings by optimizer, dimension and dtype.
+Objective evaluation, backpropagation and
 plotting do not become faster merely because the parameter update is native.
 
 The throughput benchmark holds gradients fixed, warms up five steps, reports

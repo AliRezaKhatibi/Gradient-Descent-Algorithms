@@ -30,3 +30,17 @@ def test_cnn_comparison():
     r=compare_cnn(epochs=1,methods=("sgd","adam"))
     assert set(r["results"])=={"sgd","adam"}
     assert all(0<=v[-1]["accuracy"]<=1 for v in r["results"].values())
+
+
+def test_transformer():
+    from applications.scientific import transformer_toy
+    torch.set_num_threads(2)
+    loss=transformer_toy()
+    assert loss[-1]<loss[0]
+
+
+@pytest.mark.parametrize("device",["cpu"]+["cuda"]*torch.cuda.is_available())
+def test_tensor(device):
+    from optimization_lab.device import minimize_tensor
+    x,loss=minimize_tensor(lambda x:(x*x).sum(),[1.,2.],steps=30,device=device)
+    assert x.device.type==device and loss[-1]<loss[0]

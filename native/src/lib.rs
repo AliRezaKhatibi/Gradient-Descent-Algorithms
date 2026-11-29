@@ -2,6 +2,31 @@ use num_traits::Float;
 use numpy::{PyReadonlyArray1, PyReadwriteArray1};
 use pyo3::{exceptions::PyValueError, prelude::*};
 use rayon::prelude::*;
+mod simd;
+use std::sync::OnceLock;
+
+static POOL: OnceLock<rayon::ThreadPool> = OnceLock::new();
+fn pool() -> &'static rayon::ThreadPool {
+    POOL.get_or_init(|| {
+        let available=std::thread::available_parallelism().map(|n|n.get()).unwrap_or(1);
+        let n=std::env::var("RAYON_NUM_THREADS").ok().and_then(|s|s.parse::<usize>().ok())
+            .filter(|n|*n>0).unwrap_or(available.min(8)).min(available.max(1));
+        rayon::ThreadPoolBuilder::new().num_threads(n).build().expect("thread pool")
+    })
+}
+
+#[pyfunction]
+fn simd_features() -> Vec<&'static str> { simd::available() }
+#[pyfunction]
+fn native_threads() -> usize { pool().current_num_threads() }
+#[pyfunction]
+fn gd_f32(mut x: PyReadwriteArray1<'_,f32>,g:PyReadonlyArray1<'_,f32>,lr:f32,wd:f32,isa:&str)->PyResult<()> {
+    simd::gd32(x.as_slice_mut()?,g.as_slice()?,lr,wd,isa).map_err(PyValueError::new_err)
+}
+#[pyfunction]
+fn gd_f64(mut x: PyReadwriteArray1<'_,f64>,g:PyReadonlyArray1<'_,f64>,lr:f64,wd:f64,isa:&str)->PyResult<()> {
+    simd::gd64(x.as_slice_mut()?,g.as_slice()?,lr,wd,isa).map_err(PyValueError::new_err)
+}
 
 // One fused pass through contiguous parameter, gradient and state buffers.
 // No allocations or Python callbacks in the inner loop.
@@ -61,10 +86,10 @@ fn run<T: Float + Send + Sync, const KIND: u8>(x: &mut [T], g: &[T], m: &mut [T]
             *xi = *xi - lr * (gi + wd * *xi);
         }
     } else if x.len() >= 262144 {
-        (x.par_iter_mut(),g.par_iter(),m.par_iter_mut(),v.par_iter_mut(),u.par_iter_mut())
+        pool().install(|| (x.par_iter_mut(),g.par_iter(),m.par_iter_mut(),v.par_iter_mut(),u.par_iter_mut())
             .into_par_iter().for_each(|(x,&g,m,v,u)| {
                 update::<T,KIND>(x,g,m,v,u,lr,b1,b2,eps,wd,c1,c2,rect)
-            });
+            }));
     } else {
         for i in 0..x.len() {
             update::<T,KIND>(&mut x[i],g[i],&mut m[i],&mut v[i],&mut u[i],
@@ -119,5 +144,9 @@ step!(step_f64, f64);
 fn optimization_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(step_f32, module)?)?;
     module.add_function(wrap_pyfunction!(step_f64, module)?)?;
+    module.add_function(wrap_pyfunction!(gd_f32, module)?)?;
+    module.add_function(wrap_pyfunction!(gd_f64, module)?)?;
+    module.add_function(wrap_pyfunction!(simd_features, module)?)?;
+    module.add_function(wrap_pyfunction!(native_threads, module)?)?;
     Ok(())
 }

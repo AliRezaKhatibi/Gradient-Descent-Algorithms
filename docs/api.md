@@ -18,3 +18,18 @@
 
 Instances are stateful, not intended for concurrent mutation. Auto selection
 never downloads dependencies.
+
+## 1.0.0.1 additions
+
+- Optimizer(..., compact=True, isa="auto"): stateless GD memory savings and
+  explicit runtime ISA selection. Set backend="benchmark" to time available backends.
+- MatrixOptimizer(x, method, lr): factored, curvature-aware or matrix preconditioned updates.
+- save_checkpoint / load_checkpoint: vector or matrix moment state, pickle-free.
+  Caller-managed data sampler, objective and schedule are not persisted.
+- numerical.solve, numerical.line_search, numerical.sparse_least_squares:
+  numerical adapters and verified line-search conditions.
+- global_search.global_minimize / multiobjective / pareto_mask: bounded black-box search.
+- advisor.advise / benchmark_backend / hardware: local numerical diagnostics and timings.
+- research.tune / repeated / summarize / export_report: repeatable grid evaluation.
+- expressions.objective / finite_gradient / finite_hessian: restricted expressions.
+- device.minimize_tensor: optional CPU/CUDA tensor-resident optimization.

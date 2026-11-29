@@ -9,7 +9,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--function", choices=FUNCTIONS, default="sphere")
     p.add_argument("--method", choices=METHODS, default="adam")
-    p.add_argument("--backend", choices=["auto","numpy","rust"], default="auto")
+    p.add_argument("--backend", choices=["auto","numpy","rust","benchmark"], default="auto")
     p.add_argument("--lr", type=float, default=.01)
     p.add_argument("--steps", type=int, default=500)
     p.add_argument("--start", type=float, nargs=2, default=[-1.2,1.])
