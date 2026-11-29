@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the repository."
+title: "Gradient Descent & Optimization Lab"
+type: software
+authors:
+  - family-names: Khatibi
+    given-names: Alireza
+version: 1.0.0
+repository-code: "https://github.com/AliRezaKhatibi/Gradient-Descent-Algorithms"

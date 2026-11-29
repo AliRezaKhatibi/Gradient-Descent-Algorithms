@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
+  <rect width="1200" height="300" rx="20" fill="#073f36"/>
+  <g fill="none" stroke="#b8d8c8" opacity=".32">
+    <ellipse cx="970" cy="155" rx="220" ry="100" transform="rotate(-22 970 155)"/>
+    <ellipse cx="970" cy="155" rx="180" ry="78" transform="rotate(-22 970 155)"/>
+    <ellipse cx="970" cy="155" rx="140" ry="56" transform="rotate(-22 970 155)"/>
+    <ellipse cx="970" cy="155" rx="92" ry="34" transform="rotate(-22 970 155)"/>
+  </g>
+  <path d="M825 215 L860 121 L895 178 L930 132 L949 163 L970 155" stroke="#e3bc66" stroke-width="5" fill="none" stroke-linejoin="round"/>
+  <circle cx="970" cy="155" r="8" fill="#e3bc66"/>
+  <g font-family="Arial,sans-serif" fill="#f9f5e7">
+    <text x="65" y="70" font-size="20" letter-spacing="4" fill="#e3bc66">XVARNA  •  NUMERICAL COMPUTING</text>
+    <text x="65" y="140" font-size="48" font-weight="bold">Gradient Descent</text>
+    <text x="65" y="195" font-size="45" font-weight="bold">&amp; Optimization Lab</text>
+    <text x="68" y="250" font-size="21">Rust core   /   Python API   /   Reproducible experiments</text>
+  </g>
+</svg>
