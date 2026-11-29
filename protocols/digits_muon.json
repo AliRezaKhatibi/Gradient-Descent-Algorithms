@@ -1,0 +1,153 @@
+{
+  "name": "digits_muon",
+  "workload": "digits_mlp",
+  "split_seed": 42,
+  "tuning_seeds": [
+    11,
+    22,
+    33
+  ],
+  "evaluation_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110
+  ],
+  "candidates": [
+    {
+      "label": "adamw",
+      "trial": "lr0-wd0",
+      "optimizer": "adamw",
+      "lr": 0.0003,
+      "kwargs": {
+        "weight_decay": 0.0
+      }
+    },
+    {
+      "label": "adamw",
+      "trial": "lr0-wd1",
+      "optimizer": "adamw",
+      "lr": 0.0003,
+      "kwargs": {
+        "weight_decay": 0.01
+      }
+    },
+    {
+      "label": "adamw",
+      "trial": "lr1-wd0",
+      "optimizer": "adamw",
+      "lr": 0.001,
+      "kwargs": {
+        "weight_decay": 0.0
+      }
+    },
+    {
+      "label": "adamw",
+      "trial": "lr1-wd1",
+      "optimizer": "adamw",
+      "lr": 0.001,
+      "kwargs": {
+        "weight_decay": 0.01
+      }
+    },
+    {
+      "label": "adamw",
+      "trial": "lr2-wd0",
+      "optimizer": "adamw",
+      "lr": 0.003,
+      "kwargs": {
+        "weight_decay": 0.0
+      }
+    },
+    {
+      "label": "adamw",
+      "trial": "lr2-wd1",
+      "optimizer": "adamw",
+      "lr": 0.003,
+      "kwargs": {
+        "weight_decay": 0.01
+      }
+    },
+    {
+      "label": "muon",
+      "trial": "lr0-wd0",
+      "optimizer": "muon",
+      "lr": 0.005,
+      "kwargs": {
+        "weight_decay": 0.0,
+        "aux_lr": 0.001
+      }
+    },
+    {
+      "label": "muon",
+      "trial": "lr0-wd1",
+      "optimizer": "muon",
+      "lr": 0.005,
+      "kwargs": {
+        "weight_decay": 0.01,
+        "aux_lr": 0.001
+      }
+    },
+    {
+      "label": "muon",
+      "trial": "lr1-wd0",
+      "optimizer": "muon",
+      "lr": 0.01,
+      "kwargs": {
+        "weight_decay": 0.0,
+        "aux_lr": 0.001
+      }
+    },
+    {
+      "label": "muon",
+      "trial": "lr1-wd1",
+      "optimizer": "muon",
+      "lr": 0.01,
+      "kwargs": {
+        "weight_decay": 0.01,
+        "aux_lr": 0.001
+      }
+    },
+    {
+      "label": "muon",
+      "trial": "lr2-wd0",
+      "optimizer": "muon",
+      "lr": 0.02,
+      "kwargs": {
+        "weight_decay": 0.0,
+        "aux_lr": 0.001
+      }
+    },
+    {
+      "label": "muon",
+      "trial": "lr2-wd1",
+      "optimizer": "muon",
+      "lr": 0.02,
+      "kwargs": {
+        "weight_decay": 0.01,
+        "aux_lr": 0.001
+      }
+    }
+  ],
+  "batch_size": 64,
+  "max_steps": 500,
+  "eval_every": 25,
+  "target_metric": "accuracy",
+  "target": 0.9,
+  "device": "cpu",
+  "precision": "fp32",
+  "deterministic": true,
+  "scheduler": "cosine",
+  "budget": "updates",
+  "max_seconds": null,
+  "max_examples": null,
+  "profile_optimizer": false,
+  "clip_norm": null,
+  "threads": 2
+}

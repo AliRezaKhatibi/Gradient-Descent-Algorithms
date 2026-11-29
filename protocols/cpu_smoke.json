@@ -1,0 +1,65 @@
+{
+  "name": "cpu_smoke",
+  "workload": "synthetic_mlp",
+  "split_seed": 42,
+  "tuning_seeds": [
+    11
+  ],
+  "evaluation_seeds": [
+    101,
+    102
+  ],
+  "candidates": [
+    {
+      "label": "sgd",
+      "trial": "lr0",
+      "optimizer": "sgd",
+      "lr": 0.03,
+      "kwargs": {
+        "weight_decay": 0.0
+      }
+    },
+    {
+      "label": "sgd",
+      "trial": "lr1",
+      "optimizer": "sgd",
+      "lr": 0.1,
+      "kwargs": {
+        "weight_decay": 0.0
+      }
+    },
+    {
+      "label": "adamw",
+      "trial": "lr0",
+      "optimizer": "adamw",
+      "lr": 0.003,
+      "kwargs": {
+        "weight_decay": 0.0
+      }
+    },
+    {
+      "label": "adamw",
+      "trial": "lr1",
+      "optimizer": "adamw",
+      "lr": 0.01,
+      "kwargs": {
+        "weight_decay": 0.0
+      }
+    }
+  ],
+  "batch_size": 16,
+  "max_steps": 12,
+  "eval_every": 4,
+  "target_metric": "accuracy",
+  "target": 0.6,
+  "device": "cpu",
+  "precision": "fp32",
+  "deterministic": true,
+  "scheduler": "constant",
+  "budget": "updates",
+  "max_seconds": null,
+  "max_examples": null,
+  "profile_optimizer": false,
+  "clip_norm": null,
+  "threads": 1
+}

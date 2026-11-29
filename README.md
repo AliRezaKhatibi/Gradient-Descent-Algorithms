@@ -5,13 +5,41 @@
 [![CI](https://github.com/AliRezaKhatibi/Gradient-Descent-Algorithms/actions/workflows/ci.yml/badge.svg)](https://github.com/AliRezaKhatibi/Gradient-Descent-Algorithms/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB)
 ![Rust](https://img.shields.io/badge/Native-Rust-DEA584)
-![Version](https://img.shields.io/badge/version-1.0.0.1-16735b)
+![Version](https://img.shields.io/badge/version-1.0.0.2-16735b)
 [![License](https://img.shields.io/badge/license-MIT-gold)](LICENSE)
 
 An educational and research-oriented numerical optimization laboratory:
 readable NumPy implementations, an optional high-performance Rust extension,
 device-native PyTorch optimizers, reproducible benchmarks and interactive
 visualizations. Developed by Alireza Khatibi / XVARNA.
+
+## Research infrastructure in 1.0.0.2
+
+The benchmark subsystem supports frozen experimental protocols, equal tuning
+budgets, matched initialization/data-order seeds, group and exact-content
+leakage checks, validation-only hyperparameter selection, single final test
+evaluation, immutable run archives, and machine-readable structural audits.
+It records updates, examples, synchronized wall time, target achievement and
+memory, and produces paired confidence intervals, multiplicity-adjusted
+tests, performance profiles, CSV/JSON/PDF diagnostics.
+
+```bash
+python -m pip install -e ".[research]"
+optimization-experiment run protocols/cpu_smoke.json --output results/local/smoke --phase tuning
+optimization-experiment run protocols/cpu_smoke.json --output results/local/smoke --phase final
+optimization-experiment audit results/local/smoke
+optimization-experiment report results/local/smoke --output results/local/report
+```
+
+Thirteen neural-network protocol presets and a numerical campaign are included.
+The smoke protocol is for checking execution, not drawing scientific conclusions.
+Review the [experimental protocol](docs/experimental-protocol.md),
+[reproducibility checklist](docs/reproducibility-checklist.md), and
+[`protocols/`](protocols/) before running full workloads.
+
+The research CI job runs a CPU smoke archive through both phases, audits it,
+builds reports and uploads the results. CUDA workloads are available separately
+and require actual compatible hardware. No package-index publication is made.
 
 ## What's new in 1.0.0.1
 
@@ -145,6 +173,9 @@ Framework defaults may differ. The Torch adapter uses device-native tensors.
 | Research reports | [28](notebooks/28_research.ipynb) |
 | Scientific applications | [29](notebooks/29_industry.ipynb) |
 | GPU / Transformer | [30](notebooks/30_gpu_transformer.ipynb) |
+| Frozen experiment workflow | [31](notebooks/31_experiment_protocol.ipynb) |
+| Paired statistics | [32](notebooks/32_paired_statistics.ipynb) |
+| Numerical campaign | [33](notebooks/33_numeric_campaign.ipynb) |
 
 Open locally after installing `.[notebooks]`, or start with
 [lesson 01 in Colab](https://colab.research.google.com/github/AliRezaKhatibi/Gradient-Descent-Algorithms/blob/main/notebooks/01_gradient_descent.ipynb).
