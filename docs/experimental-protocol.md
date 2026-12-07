@@ -20,6 +20,8 @@ Review the protocol before starting; freeze the target, primary metric, budgets,
 seeds, model, split, candidate grids, software, hardware, precision, and analysis.
 Changing any of these requires a new archive. A run is never silently overwritten.
 
+The `results/local/smoke` path above is an example for one experiment. Use a new output directory for an independent repetition (for example `results/local/smoke-repeat-02`), and use that same directory for both its tuning and final phases. Keep the report output separate from the run archive. Do not delete incomplete-attempt receipts just to make a previously accessed holdout appear unused.
+
 ## Fairness controls
 
 | Control | Implementation |
