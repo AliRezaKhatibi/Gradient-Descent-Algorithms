@@ -1,0 +1,37 @@
+name: One-time old Docker artifact cleanup
+on:
+  push:
+    branches:
+      - maintenance/one-time-artifact-cleanup-20261208
+    paths:
+      - '.github/workflows/one-time-artifact-cleanup.yml'
+permissions:
+  contents: read
+  actions: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Delete only explicitly selected obsolete Docker builds
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$REPO" = "AliRezaKhatibi/Gradient-Descent-Algorithms"
+          # Preserve the latest main and active PR Docker builds.
+          # Validate exact IDs, names, branches, and source SHAs before deletion.
+          for item in \
+            '15307495784|feat/optimization-lab-1.0.0.1|d2e3c83a91d89c09ed09cbbc30b5d3d05f7b9e95' \
+            '15307414521|feat/research-infrastructure-1.0.0.2|312c54e2f293cad3c91e4d237b6a226449f6d97a' \
+            '15307038768|main|6bfb619908b73b829f22e5e8d3efd7286aa05628'; do
+            IFS='|' read -r id branch sha <<< "$item"
+            endpoint="repos/$REPO/actions/artifacts/$id"
+            record="$(gh api "$endpoint")"
+            jq -e --arg branch "$branch" --arg sha "$sha" '.name == "docker-image" and .expired == false and .workflow_run.head_branch == $branch and .workflow_run.head_sha == $sha' <<< "$record" >/dev/null
+            bytes="$(jq -r '.size_in_bytes' <<< "$record")"
+            gh api --method DELETE "$endpoint"
+            echo "Deleted artifact $id ($bytes bytes)"
+          done
